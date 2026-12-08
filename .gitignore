@@ -1,0 +1,28 @@
+# AWS credentials & secrets
+.env
+.env.*
+.aws/
+*.pem
+*.ppk
+*.key
+credentials*
+secrets.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Build artifacts & large generated test files
+.build/
+*.zip
+sample-data/generated_*.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
