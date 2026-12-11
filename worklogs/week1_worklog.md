@@ -5,8 +5,6 @@
 **Project:** Pipeline for Validating the Quality of Uploaded CSV Data *(Group: Serverless)*  
 **Repository:** `https://github.com/Diablo-Loc/csv-data-quality-pipeline`
 
-> *Note: Verify each hour entry against your actual time spent before final submission.*
-
 | Date | Task performed | Hours | AWS services / resources | Evidence (link / file) | Problems & how solved |
 | :--- | :--- | ---: | :--- | :--- | :--- |
 | 04/12 | Registered approved topic on HCMUTE portal; reviewed official topic requirements (Phase 1 vs Phase 2–3), 9-criterion evaluation rubric, and AWS Learner Lab limits (`us-east-1`, `LabRole`, Lambda concurrency ≤ 10, CSV ≤ 50 MB) | 1.5 | Planning / Documentation | Portal registration approval | Clarified mandatory Phase 1 services (`S3`, `Step Functions`, `Lambda`, `DynamoDB`, `SNS`) and excluded Phase 2–3 / custom VPC from initial scope |
