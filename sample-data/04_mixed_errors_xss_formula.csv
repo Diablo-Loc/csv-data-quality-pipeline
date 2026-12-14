@@ -1,0 +1,7 @@
+student_id,full_name,email,major,gpa,enrollment_date,credits,notes
+0021,Đỗ Minh Khoa,bad-email,IT,3.50,2024-09-05,70,Invalid row for 0021 (must NOT block next valid 0021)
+0021,Đỗ Minh Khoa,khoa0021@hcmute.edu.vn,IT,3.50,2024-09-05,70,"<script>alert('xss')</script> safe note"
+0021,Đỗ Minh Khoa Dup,khoa0021dup@hcmute.edu.vn,IT,3.60,2024-09-05,72,Second valid 0021 should be DUPLICATE_IN_FILE
+0022,Lý Gia Bảo,giabao@hcmute.edu.vn,UNKNOWN,4.50,2025-02-30,-5,"=CMD|' /C calc'!A0"
+0023,,emptyname@hcmute.edu.vn,CS,NaN,09/12/2026,12.5,Multiple Pydantic errors
+0024,Bùi Thanh Tùng,tung0024@hcmute.edu.vn,IS,0.00,2025-01-15,0,Boundary valid zero values

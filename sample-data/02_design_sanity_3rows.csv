@@ -1,0 +1,4 @@
+student_id,full_name,email,major,gpa,enrollment_date,credits,notes
+0017,Nguyễn Văn An,an0017@hcmute.edu.vn,IT,3.50,2024-09-05,80,First valid 0017
+0017,Nguyễn Văn An Duplicate,an0017_dup@hcmute.edu.vn,IT,3.60,2024-09-05,82,Duplicate valid 0017
+0018,Trần Thị Bình,invalid-email-format,SE,3.20,2024-09-05,75,Invalid email case
