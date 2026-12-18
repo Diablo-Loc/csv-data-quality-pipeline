@@ -1,0 +1,27 @@
+# Weekly Worklog — Week 2 (Appendix A)
+
+**Week:** 2 (`12/12/2026` – `18/12/2026`)  
+**Student:** Nguyễn Đăk Lộc (`24110107`, Solo — Team Leader)  
+**Project:** Pipeline for Validating the Quality of Uploaded CSV Data *(Group: Serverless)*  
+**Repository:** `https://github.com/Diablo-Loc/csv-data-quality-pipeline`
+
+| Date | Task performed | Hours | AWS services / resources | Evidence (link / file) | Problems & how solved |
+| :--- | :--- | ---: | :--- | :--- | :--- |
+| 14/12 | Implemented `ValidateCSV` (`src/validator/models.py`, `validator.py`, `report.py`, `handler.py`) using chunked `pandas` reading (`dtype=str`, `keep_default_na=False`, `skip_blank_lines=False`) and `Pydantic v2` row validation; built XSS-escaped HTML report and formula-safe `errors_full.csv`; created 6 sample CSV files (`sample-data/`) and 12 unit tests (`pytest` 12/12 passed); previewed local HTML report | 1.8 | Lambda code (`ValidateCSV`), S3 / SSM / CloudWatch client logic | `src/validator/`; `sample-data/`; `tests/test_validator.py`; commit `2d577c8` | Fixed test assertion typo on Vietnamese student name (`Nguyễn Đăk Lộc`); added `skip_blank_lines=False` so blank CSV lines do not shift reported row numbers; added handler unit test with mocked S3/SSM/CloudWatch |
+| 16/12 | Implemented `LoadValidData` (`src/loader/loader.py`, `handler.py`) with bounded-concurrency `ThreadPoolExecutor` and conditional `PutItem` (`attribute_not_exists(student_id)`) plus `csv_validation_jobs` audit logging; implemented `TriggerLambda` (`src/trigger/handler.py`) with SSM size guardrail (`<= 50 MB`), `unquote_plus` key decoding, and SHA-256 idempotent execution names; reviewed codebase and ran full unit test suite (20/20 passed) | 2.7 | Lambda code (`LoadValidData`, `TriggerLambda`), DynamoDB, Step Functions, SSM | `src/loader/`; `src/trigger/`; `tests/test_loader.py`; `tests/test_trigger.py`; commit `6543ab3` | Kept `PutItem` with `ConditionExpression` instead of `BatchWriteItem` (which lacks per-item conditions) to preserve existing records on cross-upload duplicates; streamed staging CSV in 500-row windows to bound Lambda memory |
+| 17/12 | Added POSIX-safe packaging script `scripts/package.py` to build `pydantic_layer.zip` (2.57 MB, `manylinux2014_x86_64` `cp312`) and 3 Lambda ZIPs; refreshed Learner Lab credentials; deployed 2 private tagged S3 buckets, 2 SSM Standard parameters, 2 On-Demand DynamoDB tables (`csv_valid_records`, `csv_validation_jobs`), custom layer `csv-val-pydantic-py312:1`, and 3 Python 3.12 Lambdas using `LabRole` in `us-east-1`; ran 7 live AWS invocations (4 validator cases, 2 loader runs confirming `0017` skip without overwrite, 1 trigger guardrail test rejecting 60 MB / `.png` / wrong prefix); verified rendered S3 `report.html`, CloudWatch logs (`Max Memory Used: 214–217 MB`), and 9 custom metrics; cleaned up all Week 2 resources at session end | 3.3 | S3, SSM Parameter Store, DynamoDB, Lambda + Layers (`AWSSDKPandas-Python312:16`, `csv-val-pydantic-py312:1`), IAM (`LabRole`), CloudWatch Logs & Custom Metrics | `scripts/package.py`; `evidence/w2/01_w2_cli_tests_utf8.png` .. `06_w2_cleanup.png`; commits `5882f3a`, `093b20f` | 1) `aws dynamodb scan` failed on Vietnamese character `\u1ecd` under Windows `cp1252` → resolved with `chcp 65001`, `$env:PYTHONUTF8="1"`, and `$env:AWS_PAGER=""`. 2) CloudWatch Console relocated custom namespaces under `Classic metrics` → verified all 9 metrics in `CSVQualityPipeline` via `aws cloudwatch list-metrics`. 3) Avoided Windows `Compress-Archive` backslash/permission issues by building POSIX ZIPs in `scripts/package.py`. |
+| 18/12 | Reviewed Week 2 codebase, test suite (20/20 passed), and all 7 un-cropped AWS evidence screenshots against rubric and Week 1 instructor feedback; completed Week 2 worklog (Appendix A), updated AI Usage Declaration (Appendix B), packaged `Week2_Checkpoint_24110107.zip`, and submitted Week 2 report on HCMUTE portal | 1.0 | Git / GitHub, Documentation, Verification | `worklogs/week2_worklog.md`; `worklogs/ai_usage_declaration.md`; `Week2_Checkpoint_24110107.zip` | Verified full student name (`Nguyễn Đăk Lộc`) and total weekly hours appear directly in the portal report body per Week 1 instructor feedback |
+| **Total** | | **8.8** | | | |
+
+---
+
+## Week 2 Deliverables Summary
+- **Core Lambda source code & sample data:** `src/validator/`, `src/loader/`, `src/trigger/`, `sample-data/` (6 CSV test cases), `scripts/package.py`
+- **Automated unit tests:** `tests/test_validator.py`, `tests/test_loader.py`, `tests/test_trigger.py` (**20/20 passed**)
+- **Live AWS component deployment & verification (`us-east-1`, `LabRole`, 4 tags):**
+  - 7/7 live Lambda invocations succeeded (`FunctionError: null`), confirming `AWSSDKPandas-Python312:16` + `csv-val-pydantic-py312:1` compatibility (`Init Duration: 3363.11 ms`, warm `311–357 ms`, `Max Memory Used: 214–217 MB / 1024 MB`).
+  - Cross-upload duplicate protection verified live on DynamoDB (`job-w2-sanity` wrote `0017`; `job-w2-valid` wrote 4 new records and skipped existing `0017`).
+  - Guardrail verified live on `csv-val-trigger` (rejected 60 MB, `.png`, and invalid prefix using SSM `max-file-size-mb=50`).
+  - 9/9 custom CloudWatch metrics emitted under `CSVQualityPipeline`.
+- **Un-cropped AWS evidence & end-of-session cleanup:** `evidence/w2/01_w2_cli_tests_utf8.png` through `06_w2_cleanup.png` (`Remaining = 0` for all project resources).
+- **AI usage declaration updated:** `worklogs/ai_usage_declaration.md`
