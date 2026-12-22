@@ -1,0 +1,140 @@
+{
+  "Comment": "Serverless CSV Data Quality Validation Pipeline (Phase 1 - us-east-1, metadata-only state < 256 KiB)",
+  "StartAt": "ValidateCSV",
+  "States": {
+    "ValidateCSV": {
+      "Type": "Task",
+      "Resource": "${ValidateLambdaArn}",
+      "TimeoutSeconds": 150,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error_info",
+          "Next": "PublishFailure"
+        }
+      ],
+      "Next": "HasValidRecords"
+    },
+    "HasValidRecords": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "And": [
+            {
+              "Variable": "$.schema_valid",
+              "BooleanEquals": true
+            },
+            {
+              "Variable": "$.valid_count",
+              "NumericGreaterThan": 0
+            }
+          ],
+          "Next": "LoadValidData"
+        }
+      ],
+      "Default": "SkipLoad"
+    },
+    "LoadValidData": {
+      "Type": "Task",
+      "Resource": "${LoadLambdaArn}",
+      "TimeoutSeconds": 150,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.error_info",
+          "Next": "PublishFailure"
+        }
+      ],
+      "Next": "PublishResult"
+    },
+    "SkipLoad": {
+      "Type": "Pass",
+      "Comment": "Normalize load counts to 0 when schema failed or valid_count == 0 before SNS notification.",
+      "Parameters": {
+        "job_id.$": "$.job_id",
+        "source_bucket.$": "$.source_bucket",
+        "source_key.$": "$.source_key",
+        "status.$": "$.status",
+        "schema_valid.$": "$.schema_valid",
+        "total_rows.$": "$.total_rows",
+        "valid_count.$": "$.valid_count",
+        "invalid_count.$": "$.invalid_count",
+        "duplicate_count.$": "$.duplicate_count",
+        "error_count.$": "$.error_count",
+        "reports_bucket.$": "$.reports_bucket",
+        "report_html_key.$": "$.report_html_key",
+        "written_count": 0,
+        "skipped_existing_count": 0
+      },
+      "Next": "PublishResult"
+    },
+    "PublishResult": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "${SnsTopicArn}",
+        "Subject.$": "States.Format('[CSV Pipeline] {} - {}', $.status, $.job_id)",
+        "Message.$": "States.Format('CSV Data Quality Pipeline Completed\n\nJob ID: {}\nSource File: s3://{}/{}\nStatus: {}\nSchema Valid: {}\nTotal Data Rows: {}\nValid Rows: {}\nInvalid Rows: {}\nDuplicate Rows: {}\nTotal Errors: {}\nDynamoDB Written: {}\nDynamoDB Skipped Existing: {}\nHTML Error Report: s3://{}/{}\n\nNote: Raw student records (PII) are intentionally omitted from email notifications.', $.job_id, $.source_bucket, $.source_key, $.status, $.schema_valid, $.total_rows, $.valid_count, $.invalid_count, $.duplicate_count, $.error_count, $.written_count, $.skipped_existing_count, $.reports_bucket, $.report_html_key)"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "SNS.InternalErrorException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "ResultPath": "$.sns_result",
+      "End": true
+    },
+    "PublishFailure": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "${SnsTopicArn}",
+        "Subject.$": "States.Format('[CSV Pipeline ERROR] {}', $.job_id)",
+        "Message.$": "States.Format('CSV Data Quality Pipeline Encountered a Technical Error\n\nExecution: {}\nJob ID: {}\nError: {}\nCause: {}\n\nInspect AWS Step Functions execution history and CloudWatch Logs for diagnostics.', $$.Execution.Name, $.job_id, $.error_info.Error, $.error_info.Cause)"
+      },
+      "ResultPath": "$.sns_error_result",
+      "Next": "PipelineFailed"
+    },
+    "PipelineFailed": {
+      "Type": "Fail",
+      "Error": "PipelineExecutionFailed",
+      "Cause": "Pipeline failed with a technical error; failure alert published to SNS."
+    }
+  }
+}
