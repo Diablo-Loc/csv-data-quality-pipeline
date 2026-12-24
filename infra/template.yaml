@@ -1,0 +1,675 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Serverless CSV Data Quality Validation Pipeline (Phase 1 - HCMUTE CLCO332779).
+  Provisions private S3 buckets, SSM Parameter Store config, DynamoDB tables,
+  Pydantic v2 Layer, 3 Python 3.12 Lambdas, Step Functions Standard workflow,
+  SNS alerts, and CloudWatch monitoring using existing AWS Learner Lab LabRole.
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: csv-quality-pipeline
+  OwnerId:
+    Type: String
+    Default: "24110107"
+  CourseCode:
+    Type: String
+    Default: CLCO332779
+  Environment:
+    Type: String
+    Default: dev
+  ArtifactsBucket:
+    Type: String
+    Description: S3 bucket holding packaged Lambda ZIPs, Pydantic layer ZIP, and state_machine.asl.json
+  ArtifactsPrefix:
+    Type: String
+    Description: S3 key prefix for this release (e.g. releases/20261224-194500)
+  PandasLayerArn:
+    Type: String
+    Default: arn:aws:lambda:us-east-1:336392948345:layer:AWSSDKPandas-Python312:16
+  AlertEmail:
+    Type: String
+    Default: ""
+    Description: Optional email address to subscribe to SNS result and failure notifications
+  MaxFileSizeMb:
+    Type: Number
+    Default: 50
+    MinValue: 1
+    MaxValue: 50
+  MaxHtmlErrorRows:
+    Type: Number
+    Default: 500
+    MinValue: 10
+    MaxValue: 5000
+
+Conditions:
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, ""]]
+
+Resources:
+  # ---------------------------------------------------------------------------
+  # 1. Amazon S3: Private Reports/Staging Bucket + HTTPS-only Policy
+  # ---------------------------------------------------------------------------
+  ReportsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "csv-val-reports-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+            BucketKeyEnabled: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireObjectsAfter30Days
+            Prefix: ""
+            Status: Enabled
+            ExpirationInDays: 30
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  ReportsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ReportsBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt ReportsBucket.Arn
+              - !Sub "${ReportsBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+                aws:PrincipalIsAWSService: "false"
+
+  # ---------------------------------------------------------------------------
+  # 2. AWS SSM Parameter Store (Standard Tier - Free)
+  # ---------------------------------------------------------------------------
+  MaxFileSizeParam:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub "/${ProjectName}/config/max-file-size-mb"
+      Description: Maximum uploaded CSV size in MB (course limit <= 50 MB)
+      Type: String
+      Tier: Standard
+      Value: !Sub "${MaxFileSizeMb}"
+      Tags:
+        Project: !Ref ProjectName
+        Owner: !Ref OwnerId
+        Course: !Ref CourseCode
+        Environment: !Ref Environment
+
+  MaxHtmlErrorRowsParam:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub "/${ProjectName}/config/max-html-error-rows"
+      Description: Maximum error rows rendered inline in report.html
+      Type: String
+      Tier: Standard
+      Value: !Sub "${MaxHtmlErrorRows}"
+      Tags:
+        Project: !Ref ProjectName
+        Owner: !Ref OwnerId
+        Course: !Ref CourseCode
+        Environment: !Ref Environment
+
+  # ---------------------------------------------------------------------------
+  # 3. Amazon DynamoDB (On-Demand, Encrypted at Rest)
+  # ---------------------------------------------------------------------------
+  ValidRecordsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: csv_valid_records
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: student_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: student_id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  ValidationJobsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: csv_validation_jobs
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: job_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: job_id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ---------------------------------------------------------------------------
+  # 4. Amazon SNS Topic, Access Policy & Optional Email Subscription
+  # ---------------------------------------------------------------------------
+  ResultsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: csv-val-results-alerts
+      DisplayName: CSVQualityPipeline
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  ResultsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref ResultsTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowAccountOwnerAccess
+            Effect: Allow
+            Principal:
+              AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+            Action: "sns:*"
+            Resource: !Ref ResultsTopic
+          - Sid: AllowCloudWatchAlarmsPublish
+            Effect: Allow
+            Principal:
+              Service: cloudwatch.amazonaws.com
+            Action: "sns:Publish"
+            Resource: !Ref ResultsTopic
+            Condition:
+              StringEquals:
+                AWS:SourceAccount: !Ref AWS::AccountId
+
+  EmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlertEmail
+    Properties:
+      TopicArn: !Ref ResultsTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  # ---------------------------------------------------------------------------
+  # 5. CloudWatch Log Groups (7-day retention for cost control)
+  # ---------------------------------------------------------------------------
+  ValidatorLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/csv-val-validator
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  LoaderLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/csv-val-loader
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  TriggerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/csv-val-trigger
+      RetentionInDays: 7
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ---------------------------------------------------------------------------
+  # 6. AWS Lambda Layer (Pydantic v2) & 3 Lambda Functions (Reusing LabRole)
+  # ---------------------------------------------------------------------------
+  PydanticLayer:
+    Type: AWS::Lambda::LayerVersion
+    Properties:
+      LayerName: csv-val-pydantic-py312
+      Description: Pydantic v2 Linux x86_64 wheels for Python 3.12
+      CompatibleRuntimes:
+        - python3.12
+      CompatibleArchitectures:
+        - x86_64
+      Content:
+        S3Bucket: !Ref ArtifactsBucket
+        S3Key: !Sub "${ArtifactsPrefix}/pydantic_layer.zip"
+
+  ValidateFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: ValidatorLogGroup
+    Properties:
+      FunctionName: csv-val-validator
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
+      Handler: validator.handler.lambda_handler
+      Timeout: 120
+      MemorySize: 1024
+      Layers:
+        - !Ref PandasLayerArn
+        - !Ref PydanticLayer
+      Code:
+        S3Bucket: !Ref ArtifactsBucket
+        S3Key: !Sub "${ArtifactsPrefix}/validator.zip"
+      Environment:
+        Variables:
+          REPORTS_BUCKET: !Ref ReportsBucket
+          METRICS_NAMESPACE: CSVQualityPipeline
+          SSM_MAX_HTML_ERRORS_PARAM: !Ref MaxHtmlErrorRowsParam
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  LoadFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: LoaderLogGroup
+    Properties:
+      FunctionName: csv-val-loader
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
+      Handler: loader.handler.lambda_handler
+      Timeout: 120
+      MemorySize: 512
+      Code:
+        S3Bucket: !Ref ArtifactsBucket
+        S3Key: !Sub "${ArtifactsPrefix}/loader.zip"
+      Environment:
+        Variables:
+          REPORTS_BUCKET: !Ref ReportsBucket
+          RECORDS_TABLE: !Ref ValidRecordsTable
+          JOBS_TABLE: !Ref ValidationJobsTable
+          METRICS_NAMESPACE: CSVQualityPipeline
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ---------------------------------------------------------------------------
+  # 7. AWS Step Functions State Machine (Standard Workflow)
+  # ---------------------------------------------------------------------------
+  PipelineStateMachine:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: csv-val-pipeline
+      StateMachineType: STANDARD
+      RoleArn: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
+      DefinitionS3Location:
+        Bucket: !Ref ArtifactsBucket
+        Key: !Sub "${ArtifactsPrefix}/state_machine.asl.json"
+      DefinitionSubstitutions:
+        ValidateLambdaArn: !GetAtt ValidateFunction.Arn
+        LoadLambdaArn: !GetAtt LoadFunction.Arn
+        SnsTopicArn: !Ref ResultsTopic
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  # ---------------------------------------------------------------------------
+  # 8. TriggerLambda, S3 Invoke Permission & Input S3 Bucket (No Circular Ref)
+  # ---------------------------------------------------------------------------
+  TriggerFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: TriggerLogGroup
+    Properties:
+      FunctionName: csv-val-trigger
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
+      Handler: trigger.handler.lambda_handler
+      Timeout: 30
+      MemorySize: 256
+      Code:
+        S3Bucket: !Ref ArtifactsBucket
+        S3Key: !Sub "${ArtifactsPrefix}/trigger.zip"
+      Environment:
+        Variables:
+          REPORTS_BUCKET: !Ref ReportsBucket
+          STATE_MACHINE_ARN: !Ref PipelineStateMachine
+          ALLOWED_PREFIX: "uploads/"
+          SSM_MAX_FILE_SIZE_PARAM: !Ref MaxFileSizeParam
+          METRICS_NAMESPACE: CSVQualityPipeline
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  TriggerLambdaPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt TriggerFunction.Arn
+      Action: lambda:InvokeFunction
+      Principal: s3.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub "arn:aws:s3:::csv-val-input-${AWS::AccountId}-${AWS::Region}"
+
+  InputBucket:
+    Type: AWS::S3::Bucket
+    DependsOn: TriggerLambdaPermission
+    Properties:
+      BucketName: !Sub "csv-val-input-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+            BucketKeyEnabled: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireObjectsAfter30Days
+            Prefix: ""
+            Status: Enabled
+            ExpirationInDays: 30
+      NotificationConfiguration:
+        LambdaConfigurations:
+          - Event: "s3:ObjectCreated:*"
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: uploads/
+            Function: !GetAtt TriggerFunction.Arn
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  InputBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref InputBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt InputBucket.Arn
+              - !Sub "${InputBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+                aws:PrincipalIsAWSService: "false"
+
+  # ---------------------------------------------------------------------------
+  # 9. Amazon CloudWatch Alarms & Operational Dashboard
+  # ---------------------------------------------------------------------------
+  ValidatorErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: csv-val-validator-errors
+      AlarmDescription: Triggers when ValidateCSV Lambda records any runtime error
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref ValidateFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref ResultsTopic
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  LoaderErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: csv-val-loader-errors
+      AlarmDescription: Triggers when LoadValidData Lambda records any runtime error
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref LoadFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref ResultsTopic
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  StepFunctionsFailedAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: csv-val-stepfunctions-failed
+      AlarmDescription: Triggers when any Step Functions pipeline execution fails
+      Namespace: AWS/States
+      MetricName: ExecutionsFailed
+      Dimensions:
+        - Name: StateMachineArn
+          Value: !Ref PipelineStateMachine
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref ResultsTopic
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerId
+        - Key: Course
+          Value: !Ref CourseCode
+        - Key: Environment
+          Value: !Ref Environment
+
+  PipelineDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: csv-quality-pipeline-dashboard
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "metric",
+              "x": 0, "y": 0, "width": 12, "height": 6,
+              "properties": {
+                "title": "CSV Validation Quality Metrics (Custom)",
+                "region": "${AWS::Region}",
+                "stat": "Sum",
+                "period": 300,
+                "metrics": [
+                  [ "CSVQualityPipeline", "TotalRows" ],
+                  [ ".", "ValidRows" ],
+                  [ ".", "InvalidRows" ],
+                  [ ".", "DuplicateRows" ],
+                  [ ".", "RejectedUploads" ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12, "y": 0, "width": 12, "height": 6,
+              "properties": {
+                "title": "DynamoDB Load Results & Step Functions Status",
+                "region": "${AWS::Region}",
+                "stat": "Sum",
+                "period": 300,
+                "metrics": [
+                  [ "CSVQualityPipeline", "RecordsWritten" ],
+                  [ ".", "RecordsSkippedExisting" ],
+                  [ "AWS/States", "ExecutionsStarted", "StateMachineArn", "${PipelineStateMachine}" ],
+                  [ ".", "ExecutionsSucceeded", ".", "${PipelineStateMachine}" ],
+                  [ ".", "ExecutionsFailed", ".", "${PipelineStateMachine}" ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0, "y": 6, "width": 12, "height": 6,
+              "properties": {
+                "title": "Lambda Invocations & Errors",
+                "region": "${AWS::Region}",
+                "stat": "Sum",
+                "period": 300,
+                "metrics": [
+                  [ "AWS/Lambda", "Invocations", "FunctionName", "${TriggerFunction}" ],
+                  [ ".", "Invocations", ".", "${ValidateFunction}" ],
+                  [ ".", "Invocations", ".", "${LoadFunction}" ],
+                  [ ".", "Errors", ".", "${TriggerFunction}" ],
+                  [ ".", "Errors", ".", "${ValidateFunction}" ],
+                  [ ".", "Errors", ".", "${LoadFunction}" ]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12, "y": 6, "width": 12, "height": 6,
+              "properties": {
+                "title": "Lambda Duration (ms) & Pipeline Latency",
+                "region": "${AWS::Region}",
+                "stat": "Average",
+                "period": 300,
+                "metrics": [
+                  [ "AWS/Lambda", "Duration", "FunctionName", "${TriggerFunction}" ],
+                  [ ".", "Duration", ".", "${ValidateFunction}" ],
+                  [ ".", "Duration", ".", "${LoadFunction}" ],
+                  [ "CSVQualityPipeline", "ValidationDurationMs" ],
+                  [ ".", "LoadDurationMs" ]
+                ]
+              }
+            }
+          ]
+        }
+
+Outputs:
+  InputBucketName:
+    Description: Private S3 bucket for uploading CSV files under uploads/
+    Value: !Ref InputBucket
+  ReportsBucketName:
+    Description: Private S3 bucket storing report.html, errors_full.csv, and staging/valid.csv.gz
+    Value: !Ref ReportsBucket
+  StateMachineArn:
+    Description: Step Functions Standard State Machine ARN
+    Value: !Ref PipelineStateMachine
+  ResultsTopicArn:
+    Description: SNS Topic ARN for pipeline result and error notifications
+    Value: !Ref ResultsTopic
+  ValidRecordsTableName:
+    Description: DynamoDB table storing validated student records
+    Value: !Ref ValidRecordsTable
+  ValidationJobsTableName:
+    Description: DynamoDB table storing job execution summaries
+    Value: !Ref ValidationJobsTable
+  DashboardName:
+    Description: CloudWatch Dashboard name
+    Value: !Ref PipelineDashboard
