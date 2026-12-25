@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Package Lambda artifacts and deploy 100% of the CSV Data Quality Pipeline via AWS CloudFormation.
 .EXAMPLE
