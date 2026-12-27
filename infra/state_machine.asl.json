@@ -5,7 +5,7 @@
     "ValidateCSV": {
       "Type": "Task",
       "Resource": "${ValidateLambdaArn}",
-      "TimeoutSeconds": 150,
+      "TimeoutSeconds": 330,
       "Retry": [
         {
           "ErrorEquals": [
@@ -52,7 +52,7 @@
     "LoadValidData": {
       "Type": "Task",
       "Resource": "${LoadLambdaArn}",
-      "TimeoutSeconds": 150,
+      "TimeoutSeconds": 330,
       "Retry": [
         {
           "ErrorEquals": [

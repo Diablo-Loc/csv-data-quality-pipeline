@@ -48,7 +48,7 @@ def lambda_handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]
     s3 = boto3.client("s3")
     ddb_config = Config(
         max_pool_connections=max(50, max_workers + 10),
-        retries={"max_attempts": 5, "mode": "adaptive"},
+        retries={"max_attempts": 10, "mode": "adaptive"},
     )
     ddb = boto3.client("dynamodb", config=ddb_config)
     cw = boto3.client("cloudwatch")

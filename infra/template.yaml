@@ -310,7 +310,7 @@ Resources:
         - x86_64
       Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
       Handler: validator.handler.lambda_handler
-      Timeout: 120
+      Timeout: 300
       MemorySize: 1024
       Layers:
         - !Ref PandasLayerArn
@@ -343,7 +343,7 @@ Resources:
         - x86_64
       Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
       Handler: loader.handler.lambda_handler
-      Timeout: 120
+      Timeout: 300
       MemorySize: 512
       Code:
         S3Bucket: !Ref ArtifactsBucket
@@ -353,6 +353,7 @@ Resources:
           REPORTS_BUCKET: !Ref ReportsBucket
           RECORDS_TABLE: !Ref ValidRecordsTable
           JOBS_TABLE: !Ref ValidationJobsTable
+          LOADER_MAX_WORKERS: "40"
           METRICS_NAMESPACE: CSVQualityPipeline
       Tags:
         - Key: Project

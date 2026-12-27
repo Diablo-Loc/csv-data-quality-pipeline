@@ -140,6 +140,9 @@ def test_cfn_template_learner_lab_compliance_zero_iam_resources() -> None:
     tpl = _load_template()
     resources = tpl["Resources"]
 
+    # Lock exact logical resource count (24 total: 23 unconditional + 1 conditional SNS subscription)
+    assert len(resources) == 24, f"Expected 24 logical CFN resources, found {len(resources)}"
+
     # Learner Lab strictly prohibits creating IAM users, groups, or roles
     iam_resources = [k for k, v in resources.items() if str(v.get("Type", "")).startswith("AWS::IAM::")]
     assert iam_resources == [], f"Forbidden IAM resource(s) found: {iam_resources}"
