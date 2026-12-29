@@ -343,8 +343,8 @@ Resources:
         - x86_64
       Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/LabRole"
       Handler: loader.handler.lambda_handler
-      Timeout: 300
-      MemorySize: 512
+      Timeout: 900
+      MemorySize: 3008
       Code:
         S3Bucket: !Ref ArtifactsBucket
         S3Key: !Sub "${ArtifactsPrefix}/loader.zip"
@@ -353,7 +353,7 @@ Resources:
           REPORTS_BUCKET: !Ref ReportsBucket
           RECORDS_TABLE: !Ref ValidRecordsTable
           JOBS_TABLE: !Ref ValidationJobsTable
-          LOADER_MAX_WORKERS: "40"
+          LOADER_MAX_WORKERS: "64"
           METRICS_NAMESPACE: CSVQualityPipeline
       Tags:
         - Key: Project

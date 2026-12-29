@@ -52,7 +52,7 @@
     "LoadValidData": {
       "Type": "Task",
       "Resource": "${LoadLambdaArn}",
-      "TimeoutSeconds": 330,
+      "TimeoutSeconds": 900,
       "Retry": [
         {
           "ErrorEquals": [

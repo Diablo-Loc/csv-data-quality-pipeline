@@ -73,7 +73,7 @@ def load_staged_csv_to_dynamodb(
     total_staged = 0
     written_count = 0
     skipped_existing_count = 0
-    workers = max(1, min(max_workers, 50))
+    workers = max(1, min(max_workers, 80))
 
     with gzip.open(staging_gz_path, "rt", encoding="utf-8", newline="") as fh:
         reader = csv.DictReader(fh)

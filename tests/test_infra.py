@@ -221,3 +221,24 @@ def test_cfn_template_monitoring_logs_alarms_dashboard_and_mandatory_tags() -> N
         assert required_tags.issubset(keys), f"{name} missing required tags: {required_tags - keys}"
 
 
+def test_cfn_template_and_asl_tuned_for_45mb_load() -> None:
+    resources = _load_template()["Resources"]
+    states = _load_asl()["States"]
+
+    val_props = resources["ValidateFunction"]["Properties"]
+    assert val_props["MemorySize"] == 1024
+    assert val_props["Timeout"] == 300
+
+    load_props = resources["LoadFunction"]["Properties"]
+    assert load_props["MemorySize"] == 3008
+    assert load_props["Timeout"] == 900
+    assert load_props["Environment"]["Variables"]["LOADER_MAX_WORKERS"] == "64"
+
+    trig_props = resources["TriggerFunction"]["Properties"]
+    assert trig_props["MemorySize"] == 256
+    assert trig_props["Timeout"] == 30
+
+    assert states["ValidateCSV"]["TimeoutSeconds"] == 330
+    assert states["LoadValidData"]["TimeoutSeconds"] == 900
+
+
