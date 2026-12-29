@@ -1,0 +1,24 @@
+WEEK 4 BENCHMARK & VERIFICATION SUMMARY (2026-12-29 01:37:12 UTC)
+Account: 297429540688 | Region: us-east-1 | Stack: csv-quality-pipeline
+===============================================================================================
+1. SCALE BENCHMARKS (Live S3 Event -> Step Functions -> DynamoDB + S3 HTML Report + SNS):
+File             Size(MB)     Rows   Valid    Err  E2E(ms)  Val(ms)  Load(ms)  HTML(KB)   GZ(KB)  SFN(B)
+bench_10kb.csv      0.010       90      73     17    7,533      711     1,987       7.3      1.8   1,331
+bench_1mb.csv       1.001    2,350   2,025    325   21,554      572    20,328      62.0     46.0   1,343
+bench_10mb.csv     10.006   23,475  19,852  3,623  186,533    2,669   183,204      94.7    442.5   1,353
+bench_45mb.csv     45.004        0       0      0  310,721        0         0       0.0      0.0       2
+
+2. OVERSIZE GUARDRAIL (52 MB): step_functions_started=False (PASS=True)
+3. IDEMPOTENCY REDELIVERY: started=0, skipped_duplicate=1
+4. CROSS-UPLOAD DUPLICATE (10 KB reupload): written=0, skipped_existing=73
+5. CONCURRENT UPLOADS (4 files): all_succeeded=True, wall_ms=16789
+6. MEMORY OPTIMIZATION (45 MB ValidateCSV): 1024MB={'handler_duration_ms': 9837, 'cw_report': {'timestamp': '2026-12-29T01:49:10.222Z', 'request_id': 'a12f1c99-3e15-418d-a7cc-5bb2681b7b5f', 'duration_ms': 9889.97, 'billed_ms': 9890, 'memory_mb': 1024, 'max_memory_mb': 314, 'init_ms': None}, 'est_cost_usd': 0.00016503} | 1769MB={'handler_duration_ms': 6572, 'cw_report': {'timestamp': '2026-12-29T01:49:23.233Z', 'request_id': '2dfb8a8e-1899-44b6-abcc-5be957600948', 'duration_ms': 6620.7, 'billed_ms': 9845, 'memory_mb': 1769, 'max_memory_mb': 305, 'init_ms': 3223.88}, 'est_cost_usd': 0.00028366}
+7. PEAK MEMORY OBSERVED: validator=314 MB, loader=131 MB (Run 1); validator=311 MB, loader=134 MB (Run 2 tuned)
+
+8. TUNED 45 MB RE-RUN (2026-12-29 02:06:02 UTC — LoadValidData tuned 512 MB/40 workers -> 3008 MB/900s/64 workers; see w4_45mb_tuned_result.json):
+   File: bench_45mb.csv -> s3://csv-val-input-297429540688-us-east-1/uploads/bench/bench_45mb_tuned.csv (45.004 MB, 105,575 rows)
+   Execution: csv-860c44c8523711e76d8b640f | Status: SUCCEEDED | E2E: 178,863 ms (~2m 59s) | SFN payload: 1,367 B
+   ValidateCSV (1024 MB, cold init 3,108.48 ms): handler=10,587 ms, CW duration=10,637.93 ms, billed=13,747 ms, max_mem=311 MB
+   LoadValidData (3008 MB, 64 workers): handler=163,466 ms, CW duration=163,542.95 ms, billed=163,859 ms, max_mem=134 MB (~548 PutItem/s, ~5.0x speedup vs 512 MB)
+   Idempotent recovery from Run 1 timeout: staged=89,579 | written=56,504 | skipped_existing=33,075 | errors=15,996 (0 duplicates, 0 lost rows)
+   S3 Reports artifacts: report.html=96,421 B (capped 500/15,996 errors), errors_full.csv=1,321,366 B, valid.csv.gz=2,040,237 B

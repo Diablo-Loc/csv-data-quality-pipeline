@@ -1,0 +1,45 @@
+========================================================================
+CLEANUP CSV QUALITY PIPELINE | 2026-12-29 09:46:38 +07:00 | Region: us-east-1
+========================================================================
+{
+    "BucketArn": "arn:aws:s3:::csv-val-input-297429540688-us-east-1",
+    "BucketRegion": "us-east-1",
+    "AccessPointAlias": false
+}
+Emptying S3 bucket: csv-val-input-297429540688-us-east-1 ...
+{
+    "BucketArn": "arn:aws:s3:::csv-val-reports-297429540688-us-east-1",
+    "BucketRegion": "us-east-1",
+    "AccessPointAlias": false
+}
+Emptying S3 bucket: csv-val-reports-297429540688-us-east-1 ...
+Deleting CloudFormation stack 'csv-quality-pipeline'...
+Waiting for stack deletion to complete...
+[OK] CloudFormation stack 'csv-quality-pipeline' deleted.
+{
+    "BucketArn": "arn:aws:s3:::csv-val-artifacts-297429540688-us-east-1",
+    "BucketRegion": "us-east-1",
+    "AccessPointAlias": false
+}
+Removing bootstrap S3 bucket: csv-val-artifacts-297429540688-us-east-1 ...
+
+========================================================================
+CLEANUP VERIFIED | Time: 2026-12-29 09:48:38 +07:00 | Region: us-east-1
+========================================================================
+----------------------------------------------------------------------------------------------------------
+|                                            GetCallerIdentity                                           |
++---------+----------------------------------------------------------------------------------------------+
+|  Account|  297429540688                                                                                |
+|  Arn    |  arn:aws:sts::297429540688:assumed-role/voclabs/user5675759=24110107@student.hcmute.edu.vn   |
+|  UserId |  AROAUKQBOT5IBUXQB4ZOW:user5675759=24110107@student.hcmute.edu.vn                            |
++---------+----------------------------------------------------------------------------------------------+
+Remaining CFN Stacks          : 0
+Remaining Step Functions      : 0
+Remaining csv-val Lambdas     : 0
+Remaining Pydantic Layers     : 0
+Remaining DynamoDB Tables     : 0
+Remaining csv-val S3 Buckets  : 0
+Remaining SSM Parameters      : 0
+Remaining SNS Topics          : 0
+Remaining CloudWatch Alarms   : 0
+Remaining CW Dashboards       : 0

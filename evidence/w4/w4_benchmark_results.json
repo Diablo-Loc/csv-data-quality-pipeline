@@ -1,0 +1,662 @@
+{
+  "timestamp_utc": "2026-12-29 01:37:12 UTC",
+  "account_id": "297429540688",
+  "region": "us-east-1",
+  "stack_name": "csv-quality-pipeline",
+  "scale_benchmarks": [
+    {
+      "file": "bench_10kb.csv",
+      "s3_key": "uploads/bench/bench_10kb.csv",
+      "etag": "fce82cf027355d64915ef9406e0e35df",
+      "size_bytes": 10309,
+      "size_mb": 0.01,
+      "upload_sec": 1.16,
+      "job_id": "job-3c563a1c97f8c13b335a0871",
+      "execution_name": "csv-3c563a1c97f8c13b335a0871",
+      "status": "SUCCEEDED",
+      "e2e_ms": 7533,
+      "sfn_output_bytes": 1331,
+      "output": {
+        "job_id": "job-3c563a1c97f8c13b335a0871",
+        "source_bucket": "csv-val-input-297429540688-us-east-1",
+        "source_key": "uploads/bench/bench_10kb.csv",
+        "status": "COMPLETED_WITH_ERRORS",
+        "schema_valid": true,
+        "total_rows": 90,
+        "valid_count": 73,
+        "invalid_count": 12,
+        "duplicate_count": 5,
+        "error_count": 17,
+        "reports_bucket": "csv-val-reports-297429540688-us-east-1",
+        "report_html_key": "reports/job-3c563a1c97f8c13b335a0871/report.html",
+        "errors_csv_key": "reports/job-3c563a1c97f8c13b335a0871/errors_full.csv",
+        "valid_staging_key": "staging/job-3c563a1c97f8c13b335a0871/valid.csv.gz",
+        "max_html_error_rows": 500,
+        "duration_ms": 711,
+        "records_table": "csv_valid_records",
+        "jobs_table": "csv_validation_jobs",
+        "staged_rows_read": 73,
+        "written_count": 73,
+        "skipped_existing_count": 0,
+        "load_duration_ms": 1987,
+        "sns_result": {
+          "MessageId": "eaa5fbfe-b122-5df1-b798-9853a036af5d",
+          "SdkHttpMetadata": {
+            "AllHttpHeaders": {
+              "x-amzn-RequestId": [
+                "adefc3f0-e1ab-48ad-83a0-226ab13f2774"
+              ],
+              "connection": [
+                "keep-alive"
+              ],
+              "Content-Length": [
+                "294"
+              ],
+              "Date": [
+                "Tue, 29 Dec 2026 01:37:24 GMT"
+              ],
+              "Content-Type": [
+                "text/xml"
+              ]
+            },
+            "HttpHeaders": {
+              "connection": "keep-alive",
+              "Content-Length": "294",
+              "Content-Type": "text/xml",
+              "Date": "Tue, 29 Dec 2026 01:37:24 GMT",
+              "x-amzn-RequestId": "adefc3f0-e1ab-48ad-83a0-226ab13f2774"
+            },
+            "HttpStatusCode": 200
+          },
+          "SdkResponseMetadata": {
+            "RequestId": "adefc3f0-e1ab-48ad-83a0-226ab13f2774"
+          }
+        }
+      },
+      "artifacts_bytes": {
+        "report_html": 7443,
+        "errors_full_csv": 1389,
+        "valid_csv_gz": 1862
+      }
+    },
+    {
+      "file": "bench_1mb.csv",
+      "s3_key": "uploads/bench/bench_1mb.csv",
+      "etag": "e6f2e85dfe2cb21a87ae3b8e6f56329e",
+      "size_bytes": 1049835,
+      "size_mb": 1.001,
+      "upload_sec": 2.79,
+      "job_id": "job-6d70a2f50b26c6467e5e8e86",
+      "execution_name": "csv-6d70a2f50b26c6467e5e8e86",
+      "status": "SUCCEEDED",
+      "e2e_ms": 21554,
+      "sfn_output_bytes": 1343,
+      "output": {
+        "job_id": "job-6d70a2f50b26c6467e5e8e86",
+        "source_bucket": "csv-val-input-297429540688-us-east-1",
+        "source_key": "uploads/bench/bench_1mb.csv",
+        "status": "COMPLETED_WITH_ERRORS",
+        "schema_valid": true,
+        "total_rows": 2350,
+        "valid_count": 2025,
+        "invalid_count": 224,
+        "duplicate_count": 101,
+        "error_count": 325,
+        "reports_bucket": "csv-val-reports-297429540688-us-east-1",
+        "report_html_key": "reports/job-6d70a2f50b26c6467e5e8e86/report.html",
+        "errors_csv_key": "reports/job-6d70a2f50b26c6467e5e8e86/errors_full.csv",
+        "valid_staging_key": "staging/job-6d70a2f50b26c6467e5e8e86/valid.csv.gz",
+        "max_html_error_rows": 500,
+        "duration_ms": 572,
+        "records_table": "csv_valid_records",
+        "jobs_table": "csv_validation_jobs",
+        "staged_rows_read": 2025,
+        "written_count": 2025,
+        "skipped_existing_count": 0,
+        "load_duration_ms": 20328,
+        "sns_result": {
+          "MessageId": "34ee23f5-73fa-5bbe-87b5-405862ca063d",
+          "SdkHttpMetadata": {
+            "AllHttpHeaders": {
+              "x-amzn-RequestId": [
+                "f162f59d-5e79-4010-b7b8-f2f3b21db2cf"
+              ],
+              "connection": [
+                "keep-alive"
+              ],
+              "Content-Length": [
+                "294"
+              ],
+              "Date": [
+                "Tue, 29 Dec 2026 01:37:52 GMT"
+              ],
+              "Content-Type": [
+                "text/xml"
+              ]
+            },
+            "HttpHeaders": {
+              "connection": "keep-alive",
+              "Content-Length": "294",
+              "Content-Type": "text/xml",
+              "Date": "Tue, 29 Dec 2026 01:37:52 GMT",
+              "x-amzn-RequestId": "f162f59d-5e79-4010-b7b8-f2f3b21db2cf"
+            },
+            "HttpStatusCode": 200
+          },
+          "SdkResponseMetadata": {
+            "RequestId": "f162f59d-5e79-4010-b7b8-f2f3b21db2cf"
+          }
+        }
+      },
+      "artifacts_bytes": {
+        "report_html": 63500,
+        "errors_full_csv": 25937,
+        "valid_csv_gz": 47059
+      }
+    },
+    {
+      "file": "bench_10mb.csv",
+      "s3_key": "uploads/bench/bench_10mb.csv",
+      "etag": "f9115096898e9b1b43af9eb888073505-2",
+      "size_bytes": 10492401,
+      "size_mb": 10.006,
+      "upload_sec": 4.66,
+      "job_id": "job-2f6d135e309b22e282ed5b77",
+      "execution_name": "csv-2f6d135e309b22e282ed5b77",
+      "status": "SUCCEEDED",
+      "e2e_ms": 186533,
+      "sfn_output_bytes": 1353,
+      "output": {
+        "job_id": "job-2f6d135e309b22e282ed5b77",
+        "source_bucket": "csv-val-input-297429540688-us-east-1",
+        "source_key": "uploads/bench/bench_10mb.csv",
+        "status": "COMPLETED_WITH_ERRORS",
+        "schema_valid": true,
+        "total_rows": 23475,
+        "valid_count": 19852,
+        "invalid_count": 2426,
+        "duplicate_count": 1197,
+        "error_count": 3623,
+        "reports_bucket": "csv-val-reports-297429540688-us-east-1",
+        "report_html_key": "reports/job-2f6d135e309b22e282ed5b77/report.html",
+        "errors_csv_key": "reports/job-2f6d135e309b22e282ed5b77/errors_full.csv",
+        "valid_staging_key": "staging/job-2f6d135e309b22e282ed5b77/valid.csv.gz",
+        "max_html_error_rows": 500,
+        "duration_ms": 2669,
+        "records_table": "csv_valid_records",
+        "jobs_table": "csv_validation_jobs",
+        "staged_rows_read": 19852,
+        "written_count": 19852,
+        "skipped_existing_count": 0,
+        "load_duration_ms": 183204,
+        "sns_result": {
+          "MessageId": "689ee417-3377-5c0b-bbdf-87ba2285a6a7",
+          "SdkHttpMetadata": {
+            "AllHttpHeaders": {
+              "x-amzn-RequestId": [
+                "c6e06874-584c-4e47-91a7-d7d87bc7c65e"
+              ],
+              "connection": [
+                "keep-alive"
+              ],
+              "Content-Length": [
+                "294"
+              ],
+              "Date": [
+                "Tue, 29 Dec 2026 01:41:06 GMT"
+              ],
+              "Content-Type": [
+                "text/xml"
+              ]
+            },
+            "HttpHeaders": {
+              "connection": "keep-alive",
+              "Content-Length": "294",
+              "Content-Type": "text/xml",
+              "Date": "Tue, 29 Dec 2026 01:41:06 GMT",
+              "x-amzn-RequestId": "c6e06874-584c-4e47-91a7-d7d87bc7c65e"
+            },
+            "HttpStatusCode": 200
+          },
+          "SdkResponseMetadata": {
+            "RequestId": "c6e06874-584c-4e47-91a7-d7d87bc7c65e"
+          }
+        }
+      },
+      "artifacts_bytes": {
+        "report_html": 96977,
+        "errors_full_csv": 298253,
+        "valid_csv_gz": 453134
+      }
+    },
+    {
+      "file": "bench_45mb.csv",
+      "s3_key": "uploads/bench/bench_45mb.csv",
+      "etag": "f66cc662d0440c95dede7f01d85ad886-6",
+      "size_bytes": 47190092,
+      "size_mb": 45.004,
+      "upload_sec": 17.34,
+      "job_id": "job-c727f9bfe7ad4c734f585004",
+      "execution_name": "csv-c727f9bfe7ad4c734f585004",
+      "status": "FAILED",
+      "e2e_ms": 310721,
+      "sfn_output_bytes": 2,
+      "output": {},
+      "artifacts_bytes": {
+        "report_html": 0,
+        "errors_full_csv": 0,
+        "valid_csv_gz": 0
+      }
+    }
+  ],
+  "oversize_guardrail": {
+    "file": "bench_52mb_oversize.csv",
+    "size_bytes": 54529848,
+    "size_mb": 52.004,
+    "step_functions_started": false,
+    "expected_rejected": true
+  },
+  "idempotency_redelivery": {
+    "started": [],
+    "skipped_duplicate": [
+      {
+        "job_id": "job-3c563a1c97f8c13b335a0871",
+        "execution_name": "csv-3c563a1c97f8c13b335a0871",
+        "key": "uploads/bench/bench_10kb.csv"
+      }
+    ],
+    "rejected": []
+  },
+  "cross_upload_duplicate": {
+    "file": "bench_10kb.csv",
+    "s3_key": "uploads/bench/bench_10kb_reupload.csv",
+    "etag": "fce82cf027355d64915ef9406e0e35df",
+    "size_bytes": 10309,
+    "size_mb": 0.01,
+    "upload_sec": 1.17,
+    "job_id": "job-fdc71842a9bb9e6cdf14d0a0",
+    "execution_name": "csv-fdc71842a9bb9e6cdf14d0a0",
+    "status": "SUCCEEDED",
+    "e2e_ms": 7028,
+    "sfn_output_bytes": 1340,
+    "output": {
+      "job_id": "job-fdc71842a9bb9e6cdf14d0a0",
+      "source_bucket": "csv-val-input-297429540688-us-east-1",
+      "source_key": "uploads/bench/bench_10kb_reupload.csv",
+      "status": "COMPLETED_WITH_ERRORS",
+      "schema_valid": true,
+      "total_rows": 90,
+      "valid_count": 73,
+      "invalid_count": 12,
+      "duplicate_count": 5,
+      "error_count": 17,
+      "reports_bucket": "csv-val-reports-297429540688-us-east-1",
+      "report_html_key": "reports/job-fdc71842a9bb9e6cdf14d0a0/report.html",
+      "errors_csv_key": "reports/job-fdc71842a9bb9e6cdf14d0a0/errors_full.csv",
+      "valid_staging_key": "staging/job-fdc71842a9bb9e6cdf14d0a0/valid.csv.gz",
+      "max_html_error_rows": 500,
+      "duration_ms": 722,
+      "records_table": "csv_valid_records",
+      "jobs_table": "csv_validation_jobs",
+      "staged_rows_read": 73,
+      "written_count": 0,
+      "skipped_existing_count": 73,
+      "load_duration_ms": 1733,
+      "sns_result": {
+        "MessageId": "9a634795-7540-5232-b2e4-243866f95ffa",
+        "SdkHttpMetadata": {
+          "AllHttpHeaders": {
+            "x-amzn-RequestId": [
+              "993ccdf8-00c4-453f-8607-011cab460993"
+            ],
+            "connection": [
+              "keep-alive"
+            ],
+            "Content-Length": [
+              "294"
+            ],
+            "Date": [
+              "Tue, 29 Dec 2026 01:48:41 GMT"
+            ],
+            "Content-Type": [
+              "text/xml"
+            ]
+          },
+          "HttpHeaders": {
+            "connection": "keep-alive",
+            "Content-Length": "294",
+            "Content-Type": "text/xml",
+            "Date": "Tue, 29 Dec 2026 01:48:41 GMT",
+            "x-amzn-RequestId": "993ccdf8-00c4-453f-8607-011cab460993"
+          },
+          "HttpStatusCode": 200
+        },
+        "SdkResponseMetadata": {
+          "RequestId": "993ccdf8-00c4-453f-8607-011cab460993"
+        }
+      }
+    }
+  },
+  "concurrent_uploads": {
+    "parallel_files": 4,
+    "total_wall_ms": 16789,
+    "all_succeeded": true,
+    "runs": [
+      {
+        "file": "concurrent_01.csv",
+        "s3_key": "uploads/concurrent/concurrent_01.csv",
+        "etag": "ae346df02d26d7ff52c5684dc70c2260",
+        "size_bytes": 51253,
+        "size_mb": 0.049,
+        "upload_sec": 1.72,
+        "job_id": "job-454bb39e67619d2d87ecda57",
+        "execution_name": "csv-454bb39e67619d2d87ecda57",
+        "status": "SUCCEEDED",
+        "e2e_ms": 7271,
+        "sfn_output_bytes": 1344,
+        "output": {
+          "job_id": "job-454bb39e67619d2d87ecda57",
+          "source_bucket": "csv-val-input-297429540688-us-east-1",
+          "source_key": "uploads/concurrent/concurrent_01.csv",
+          "status": "COMPLETED_WITH_ERRORS",
+          "schema_valid": true,
+          "total_rows": 447,
+          "valid_count": 377,
+          "invalid_count": 52,
+          "duplicate_count": 18,
+          "error_count": 70,
+          "reports_bucket": "csv-val-reports-297429540688-us-east-1",
+          "report_html_key": "reports/job-454bb39e67619d2d87ecda57/report.html",
+          "errors_csv_key": "reports/job-454bb39e67619d2d87ecda57/errors_full.csv",
+          "valid_staging_key": "staging/job-454bb39e67619d2d87ecda57/valid.csv.gz",
+          "max_html_error_rows": 500,
+          "duration_ms": 360,
+          "records_table": "csv_valid_records",
+          "jobs_table": "csv_validation_jobs",
+          "staged_rows_read": 377,
+          "written_count": 377,
+          "skipped_existing_count": 0,
+          "load_duration_ms": 5912,
+          "sns_result": {
+            "MessageId": "04f581a7-f137-52f4-9325-e20ae2f0c174",
+            "SdkHttpMetadata": {
+              "AllHttpHeaders": {
+                "x-amzn-RequestId": [
+                  "6061f0e7-caf5-495c-972f-2eb8212f2185"
+                ],
+                "connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "294"
+                ],
+                "Date": [
+                  "Tue, 29 Dec 2026 01:48:55 GMT"
+                ],
+                "Content-Type": [
+                  "text/xml"
+                ]
+              },
+              "HttpHeaders": {
+                "connection": "keep-alive",
+                "Content-Length": "294",
+                "Content-Type": "text/xml",
+                "Date": "Tue, 29 Dec 2026 01:48:55 GMT",
+                "x-amzn-RequestId": "6061f0e7-caf5-495c-972f-2eb8212f2185"
+              },
+              "HttpStatusCode": 200
+            },
+            "SdkResponseMetadata": {
+              "RequestId": "6061f0e7-caf5-495c-972f-2eb8212f2185"
+            }
+          }
+        }
+      },
+      {
+        "file": "concurrent_02.csv",
+        "s3_key": "uploads/concurrent/concurrent_02.csv",
+        "etag": "4029508c923e3d5625d3f9dafd65a144",
+        "size_bytes": 51303,
+        "size_mb": 0.049,
+        "upload_sec": 1.71,
+        "job_id": "job-d65aa97cba48a3f6d4e48d9d",
+        "execution_name": "csv-d65aa97cba48a3f6d4e48d9d",
+        "status": "SUCCEEDED",
+        "e2e_ms": 11123,
+        "sfn_output_bytes": 1344,
+        "output": {
+          "job_id": "job-d65aa97cba48a3f6d4e48d9d",
+          "source_bucket": "csv-val-input-297429540688-us-east-1",
+          "source_key": "uploads/concurrent/concurrent_02.csv",
+          "status": "COMPLETED_WITH_ERRORS",
+          "schema_valid": true,
+          "total_rows": 447,
+          "valid_count": 378,
+          "invalid_count": 40,
+          "duplicate_count": 29,
+          "error_count": 69,
+          "reports_bucket": "csv-val-reports-297429540688-us-east-1",
+          "report_html_key": "reports/job-d65aa97cba48a3f6d4e48d9d/report.html",
+          "errors_csv_key": "reports/job-d65aa97cba48a3f6d4e48d9d/errors_full.csv",
+          "valid_staging_key": "staging/job-d65aa97cba48a3f6d4e48d9d/valid.csv.gz",
+          "max_html_error_rows": 500,
+          "duration_ms": 778,
+          "records_table": "csv_valid_records",
+          "jobs_table": "csv_validation_jobs",
+          "staged_rows_read": 378,
+          "written_count": 378,
+          "skipped_existing_count": 0,
+          "load_duration_ms": 6282,
+          "sns_result": {
+            "MessageId": "747f0058-52d2-5b3e-b948-63f54119d8b7",
+            "SdkHttpMetadata": {
+              "AllHttpHeaders": {
+                "x-amzn-RequestId": [
+                  "4b22654e-d57e-498f-8002-33f8578e3e86"
+                ],
+                "connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "294"
+                ],
+                "Date": [
+                  "Tue, 29 Dec 2026 01:48:59 GMT"
+                ],
+                "Content-Type": [
+                  "text/xml"
+                ]
+              },
+              "HttpHeaders": {
+                "connection": "keep-alive",
+                "Content-Length": "294",
+                "Content-Type": "text/xml",
+                "Date": "Tue, 29 Dec 2026 01:48:59 GMT",
+                "x-amzn-RequestId": "4b22654e-d57e-498f-8002-33f8578e3e86"
+              },
+              "HttpStatusCode": 200
+            },
+            "SdkResponseMetadata": {
+              "RequestId": "4b22654e-d57e-498f-8002-33f8578e3e86"
+            }
+          }
+        }
+      },
+      {
+        "file": "concurrent_03.csv",
+        "s3_key": "uploads/concurrent/concurrent_03.csv",
+        "etag": "5527b2255cb1d87784dff1e271d86e30",
+        "size_bytes": 51261,
+        "size_mb": 0.049,
+        "upload_sec": 2.0,
+        "job_id": "job-6db61f8fa5bc7ce4ab8e2e9c",
+        "execution_name": "csv-6db61f8fa5bc7ce4ab8e2e9c",
+        "status": "SUCCEEDED",
+        "e2e_ms": 7169,
+        "sfn_output_bytes": 1344,
+        "output": {
+          "job_id": "job-6db61f8fa5bc7ce4ab8e2e9c",
+          "source_bucket": "csv-val-input-297429540688-us-east-1",
+          "source_key": "uploads/concurrent/concurrent_03.csv",
+          "status": "COMPLETED_WITH_ERRORS",
+          "schema_valid": true,
+          "total_rows": 445,
+          "valid_count": 381,
+          "invalid_count": 35,
+          "duplicate_count": 29,
+          "error_count": 64,
+          "reports_bucket": "csv-val-reports-297429540688-us-east-1",
+          "report_html_key": "reports/job-6db61f8fa5bc7ce4ab8e2e9c/report.html",
+          "errors_csv_key": "reports/job-6db61f8fa5bc7ce4ab8e2e9c/errors_full.csv",
+          "valid_staging_key": "staging/job-6db61f8fa5bc7ce4ab8e2e9c/valid.csv.gz",
+          "max_html_error_rows": 500,
+          "duration_ms": 382,
+          "records_table": "csv_valid_records",
+          "jobs_table": "csv_validation_jobs",
+          "staged_rows_read": 381,
+          "written_count": 381,
+          "skipped_existing_count": 0,
+          "load_duration_ms": 5758,
+          "sns_result": {
+            "MessageId": "d3be6d1c-d195-56a2-842f-0eb1c252f148",
+            "SdkHttpMetadata": {
+              "AllHttpHeaders": {
+                "x-amzn-RequestId": [
+                  "c6c568c0-de19-4f4c-86db-863085ee33a7"
+                ],
+                "connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "294"
+                ],
+                "Date": [
+                  "Tue, 29 Dec 2026 01:48:55 GMT"
+                ],
+                "Content-Type": [
+                  "text/xml"
+                ]
+              },
+              "HttpHeaders": {
+                "connection": "keep-alive",
+                "Content-Length": "294",
+                "Content-Type": "text/xml",
+                "Date": "Tue, 29 Dec 2026 01:48:55 GMT",
+                "x-amzn-RequestId": "c6c568c0-de19-4f4c-86db-863085ee33a7"
+              },
+              "HttpStatusCode": 200
+            },
+            "SdkResponseMetadata": {
+              "RequestId": "c6c568c0-de19-4f4c-86db-863085ee33a7"
+            }
+          }
+        }
+      },
+      {
+        "file": "concurrent_04.csv",
+        "s3_key": "uploads/concurrent/concurrent_04.csv",
+        "etag": "c95b6099f4e1381376bd49337f3d4c9c",
+        "size_bytes": 51285,
+        "size_mb": 0.049,
+        "upload_sec": 1.71,
+        "job_id": "job-0d8c36ea265b5a7243077e24",
+        "execution_name": "csv-0d8c36ea265b5a7243077e24",
+        "status": "SUCCEEDED",
+        "e2e_ms": 6179,
+        "sfn_output_bytes": 1344,
+        "output": {
+          "job_id": "job-0d8c36ea265b5a7243077e24",
+          "source_bucket": "csv-val-input-297429540688-us-east-1",
+          "source_key": "uploads/concurrent/concurrent_04.csv",
+          "status": "COMPLETED_WITH_ERRORS",
+          "schema_valid": true,
+          "total_rows": 447,
+          "valid_count": 377,
+          "invalid_count": 54,
+          "duplicate_count": 16,
+          "error_count": 70,
+          "reports_bucket": "csv-val-reports-297429540688-us-east-1",
+          "report_html_key": "reports/job-0d8c36ea265b5a7243077e24/report.html",
+          "errors_csv_key": "reports/job-0d8c36ea265b5a7243077e24/errors_full.csv",
+          "valid_staging_key": "staging/job-0d8c36ea265b5a7243077e24/valid.csv.gz",
+          "max_html_error_rows": 500,
+          "duration_ms": 388,
+          "records_table": "csv_valid_records",
+          "jobs_table": "csv_validation_jobs",
+          "staged_rows_read": 377,
+          "written_count": 377,
+          "skipped_existing_count": 0,
+          "load_duration_ms": 5148,
+          "sns_result": {
+            "MessageId": "0dc71d1d-b62c-5272-aa17-7eb0a5e87eb1",
+            "SdkHttpMetadata": {
+              "AllHttpHeaders": {
+                "x-amzn-RequestId": [
+                  "75f327c4-ad9f-4a0c-bcfa-d70092a376a1"
+                ],
+                "connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "294"
+                ],
+                "Date": [
+                  "Tue, 29 Dec 2026 01:48:52 GMT"
+                ],
+                "Content-Type": [
+                  "text/xml"
+                ]
+              },
+              "HttpHeaders": {
+                "connection": "keep-alive",
+                "Content-Length": "294",
+                "Content-Type": "text/xml",
+                "Date": "Tue, 29 Dec 2026 01:48:52 GMT",
+                "x-amzn-RequestId": "75f327c4-ad9f-4a0c-bcfa-d70092a376a1"
+              },
+              "HttpStatusCode": 200
+            },
+            "SdkResponseMetadata": {
+              "RequestId": "75f327c4-ad9f-4a0c-bcfa-d70092a376a1"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "memory_optimization": {
+    "mem_1024mb": {
+      "handler_duration_ms": 9837,
+      "cw_report": {
+        "timestamp": "2026-12-29T01:49:10.222Z",
+        "request_id": "a12f1c99-3e15-418d-a7cc-5bb2681b7b5f",
+        "duration_ms": 9889.97,
+        "billed_ms": 9890,
+        "memory_mb": 1024,
+        "max_memory_mb": 314,
+        "init_ms": null
+      },
+      "est_cost_usd": 0.00016503
+    },
+    "mem_1769mb": {
+      "handler_duration_ms": 6572,
+      "cw_report": {
+        "timestamp": "2026-12-29T01:49:23.233Z",
+        "request_id": "2dfb8a8e-1899-44b6-abcc-5be957600948",
+        "duration_ms": 6620.7,
+        "billed_ms": 9845,
+        "memory_mb": 1769,
+        "max_memory_mb": 305,
+        "init_ms": 3223.88
+      },
+      "est_cost_usd": 0.00028366
+    }
+  },
+  "cloudwatch_report_summary": {
+    "trigger_invocations": 11,
+    "validator_invocations": 11,
+    "loader_invocations": 9,
+    "validator_max_memory_mb": 314,
+    "loader_max_memory_mb": 131
+  }
+}

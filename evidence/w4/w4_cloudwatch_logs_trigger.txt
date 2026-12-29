@@ -1,0 +1,58 @@
+LogGroup: /aws/lambda/csv-val-trigger
+ExportedAtUTC: 2026-12-29 01:49:39 UTC
+EventCount: 54
+==========================================================================================
+[2026-12-29T01:37:15.069Z] INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+[2026-12-29T01:37:15.399Z] START RequestId: 655e2558-15a5-4f7f-9b08-4d3e2b20d6d4 Version: $LATEST
+[2026-12-29T01:37:15.496Z] [INFO]	2026-12-29T01:37:15.496Z	655e2558-15a5-4f7f-9b08-4d3e2b20d6d4	Found credentials in environment variables.
+[2026-12-29T01:37:17.307Z] [INFO]	2026-12-29T01:37:17.307Z	655e2558-15a5-4f7f-9b08-4d3e2b20d6d4	{"event": "execution_started", "job_id": "job-3c563a1c97f8c13b335a0871", "execution_name": "csv-3c563a1c97f8c13b335a0871", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-3c563a1c97f8c13b335a0871", "key": "uploads/bench/bench_10kb.csv"}
+[2026-12-29T01:37:17.317Z] END RequestId: 655e2558-15a5-4f7f-9b08-4d3e2b20d6d4
+[2026-12-29T01:37:17.317Z] REPORT RequestId: 655e2558-15a5-4f7f-9b08-4d3e2b20d6d4	Duration: 1917.84 ms	Billed Duration: 2244 ms	Memory Size: 256 MB	Max Memory Used: 98 MB	Init Duration: 325.34 ms	
+[2026-12-29T01:37:30.374Z] START RequestId: 9424b173-9dad-484d-9018-e20b35166112 Version: $LATEST
+[2026-12-29T01:37:30.736Z] [INFO]	2026-12-29T01:37:30.736Z	9424b173-9dad-484d-9018-e20b35166112	{"event": "execution_started", "job_id": "job-6d70a2f50b26c6467e5e8e86", "execution_name": "csv-6d70a2f50b26c6467e5e8e86", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-6d70a2f50b26c6467e5e8e86", "key": "uploads/bench/bench_1mb.csv"}
+[2026-12-29T01:37:30.758Z] END RequestId: 9424b173-9dad-484d-9018-e20b35166112
+[2026-12-29T01:37:30.758Z] REPORT RequestId: 9424b173-9dad-484d-9018-e20b35166112	Duration: 383.26 ms	Billed Duration: 384 ms	Memory Size: 256 MB	Max Memory Used: 98 MB	
+[2026-12-29T01:38:00.078Z] START RequestId: b6d28152-28f0-4af7-aeb3-7f1523319924 Version: $LATEST
+[2026-12-29T01:38:00.461Z] [INFO]	2026-12-29T01:38:00.461Z	b6d28152-28f0-4af7-aeb3-7f1523319924	{"event": "execution_started", "job_id": "job-2f6d135e309b22e282ed5b77", "execution_name": "csv-2f6d135e309b22e282ed5b77", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-2f6d135e309b22e282ed5b77", "key": "uploads/bench/bench_10mb.csv"}
+[2026-12-29T01:38:00.478Z] END RequestId: b6d28152-28f0-4af7-aeb3-7f1523319924
+[2026-12-29T01:38:00.478Z] REPORT RequestId: b6d28152-28f0-4af7-aeb3-7f1523319924	Duration: 399.36 ms	Billed Duration: 400 ms	Memory Size: 256 MB	Max Memory Used: 99 MB	
+[2026-12-29T01:41:28.518Z] START RequestId: 30886e25-51b5-45dd-8ffa-34b5a9239ca7 Version: $LATEST
+[2026-12-29T01:41:28.910Z] [INFO]	2026-12-29T01:41:28.909Z	30886e25-51b5-45dd-8ffa-34b5a9239ca7	{"event": "execution_started", "job_id": "job-c727f9bfe7ad4c734f585004", "execution_name": "csv-c727f9bfe7ad4c734f585004", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-c727f9bfe7ad4c734f585004", "key": "uploads/bench/bench_45mb.csv"}
+[2026-12-29T01:41:28.916Z] END RequestId: 30886e25-51b5-45dd-8ffa-34b5a9239ca7
+[2026-12-29T01:41:28.916Z] REPORT RequestId: 30886e25-51b5-45dd-8ffa-34b5a9239ca7	Duration: 397.47 ms	Billed Duration: 398 ms	Memory Size: 256 MB	Max Memory Used: 100 MB	
+[2026-12-29T01:48:19.562Z] INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+[2026-12-29T01:48:19.877Z] START RequestId: 4f423bf3-d9f9-4e5f-93c0-b3b06679f388 Version: $LATEST
+[2026-12-29T01:48:19.962Z] [INFO]	2026-12-29T01:48:19.962Z	4f423bf3-d9f9-4e5f-93c0-b3b06679f388	Found credentials in environment variables.
+[2026-12-29T01:48:21.605Z] [WARNING]	2026-12-29T01:48:21.605Z	4f423bf3-d9f9-4e5f-93c0-b3b06679f388	{"event": "upload_rejected", "bucket": "csv-val-input-297429540688-us-east-1", "key": "uploads/bench/bench_52mb_oversize.csv", "size_bytes": 54529848, "reason": "FILE_TOO_LARGE (54529848 bytes > 50 MB limit)"}
+[2026-12-29T01:48:21.723Z] END RequestId: 4f423bf3-d9f9-4e5f-93c0-b3b06679f388
+[2026-12-29T01:48:21.723Z] REPORT RequestId: 4f423bf3-d9f9-4e5f-93c0-b3b06679f388	Duration: 1844.75 ms	Billed Duration: 2157 ms	Memory Size: 256 MB	Max Memory Used: 98 MB	Init Duration: 311.68 ms	
+[2026-12-29T01:48:31.665Z] START RequestId: 62530da7-a736-4bee-a684-db842deb0013 Version: $LATEST
+[2026-12-29T01:48:32.102Z] [INFO]	2026-12-29T01:48:32.102Z	62530da7-a736-4bee-a684-db842deb0013	{"event": "duplicate_event_skipped", "job_id": "job-3c563a1c97f8c13b335a0871", "execution_name": "csv-3c563a1c97f8c13b335a0871", "key": "uploads/bench/bench_10kb.csv"}
+[2026-12-29T01:48:32.123Z] END RequestId: 62530da7-a736-4bee-a684-db842deb0013
+[2026-12-29T01:48:32.123Z] REPORT RequestId: 62530da7-a736-4bee-a684-db842deb0013	Duration: 456.75 ms	Billed Duration: 457 ms	Memory Size: 256 MB	Max Memory Used: 98 MB	
+[2026-12-29T01:48:34.442Z] START RequestId: 35da1331-d941-49a6-8e07-b089bea60a8b Version: $LATEST
+[2026-12-29T01:48:34.825Z] [INFO]	2026-12-29T01:48:34.825Z	35da1331-d941-49a6-8e07-b089bea60a8b	{"event": "execution_started", "job_id": "job-fdc71842a9bb9e6cdf14d0a0", "execution_name": "csv-fdc71842a9bb9e6cdf14d0a0", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-fdc71842a9bb9e6cdf14d0a0", "key": "uploads/bench/bench_10kb_reupload.csv"}
+[2026-12-29T01:48:34.843Z] END RequestId: 35da1331-d941-49a6-8e07-b089bea60a8b
+[2026-12-29T01:48:34.843Z] REPORT RequestId: 35da1331-d941-49a6-8e07-b089bea60a8b	Duration: 400.16 ms	Billed Duration: 401 ms	Memory Size: 256 MB	Max Memory Used: 99 MB	
+[2026-12-29T01:48:45.717Z] START RequestId: 0b33de2a-5eed-4fd1-9481-c37525c426ff Version: $LATEST
+[2026-12-29T01:48:45.849Z] INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+[2026-12-29T01:48:45.854Z] INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+[2026-12-29T01:48:46.179Z] START RequestId: 2a9e8637-254a-4fb8-9882-5c1d1c609c7d Version: $LATEST
+[2026-12-29T01:48:46.192Z] START RequestId: d963b62f-8dc2-4480-9dc8-bc601c5b51e7 Version: $LATEST
+[2026-12-29T01:48:46.270Z] [INFO]	2026-12-29T01:48:46.270Z	2a9e8637-254a-4fb8-9882-5c1d1c609c7d	Found credentials in environment variables.
+[2026-12-29T01:48:46.281Z] [INFO]	2026-12-29T01:48:46.281Z	d963b62f-8dc2-4480-9dc8-bc601c5b51e7	Found credentials in environment variables.
+[2026-12-29T01:48:46.361Z] [INFO]	2026-12-29T01:48:46.361Z	0b33de2a-5eed-4fd1-9481-c37525c426ff	{"event": "execution_started", "job_id": "job-0d8c36ea265b5a7243077e24", "execution_name": "csv-0d8c36ea265b5a7243077e24", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-0d8c36ea265b5a7243077e24", "key": "uploads/concurrent/concurrent_04.csv"}
+[2026-12-29T01:48:46.383Z] END RequestId: 0b33de2a-5eed-4fd1-9481-c37525c426ff
+[2026-12-29T01:48:46.383Z] REPORT RequestId: 0b33de2a-5eed-4fd1-9481-c37525c426ff	Duration: 665.12 ms	Billed Duration: 666 ms	Memory Size: 256 MB	Max Memory Used: 100 MB	
+[2026-12-29T01:48:46.394Z] INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+[2026-12-29T01:48:46.753Z] START RequestId: c1f1ef20-bc23-4ff9-835f-76e629d00df2 Version: $LATEST
+[2026-12-29T01:48:46.853Z] [INFO]	2026-12-29T01:48:46.853Z	c1f1ef20-bc23-4ff9-835f-76e629d00df2	Found credentials in environment variables.
+[2026-12-29T01:48:48.004Z] [INFO]	2026-12-29T01:48:48.004Z	2a9e8637-254a-4fb8-9882-5c1d1c609c7d	{"event": "execution_started", "job_id": "job-454bb39e67619d2d87ecda57", "execution_name": "csv-454bb39e67619d2d87ecda57", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-454bb39e67619d2d87ecda57", "key": "uploads/concurrent/concurrent_01.csv"}
+[2026-12-29T01:48:48.011Z] END RequestId: 2a9e8637-254a-4fb8-9882-5c1d1c609c7d
+[2026-12-29T01:48:48.011Z] REPORT RequestId: 2a9e8637-254a-4fb8-9882-5c1d1c609c7d	Duration: 1831.24 ms	Billed Duration: 2153 ms	Memory Size: 256 MB	Max Memory Used: 98 MB	Init Duration: 321.72 ms	
+[2026-12-29T01:48:48.081Z] [INFO]	2026-12-29T01:48:48.081Z	d963b62f-8dc2-4480-9dc8-bc601c5b51e7	{"event": "execution_started", "job_id": "job-d65aa97cba48a3f6d4e48d9d", "execution_name": "csv-d65aa97cba48a3f6d4e48d9d", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-d65aa97cba48a3f6d4e48d9d", "key": "uploads/concurrent/concurrent_02.csv"}
+[2026-12-29T01:48:48.103Z] END RequestId: d963b62f-8dc2-4480-9dc8-bc601c5b51e7
+[2026-12-29T01:48:48.103Z] REPORT RequestId: d963b62f-8dc2-4480-9dc8-bc601c5b51e7	Duration: 1909.75 ms	Billed Duration: 2250 ms	Memory Size: 256 MB	Max Memory Used: 98 MB	Init Duration: 339.97 ms	
+[2026-12-29T01:48:48.737Z] [INFO]	2026-12-29T01:48:48.737Z	c1f1ef20-bc23-4ff9-835f-76e629d00df2	{"event": "execution_started", "job_id": "job-6db61f8fa5bc7ce4ab8e2e9c", "execution_name": "csv-6db61f8fa5bc7ce4ab8e2e9c", "execution_arn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-6db61f8fa5bc7ce4ab8e2e9c", "key": "uploads/concurrent/concurrent_03.csv"}
+[2026-12-29T01:48:48.754Z] END RequestId: c1f1ef20-bc23-4ff9-835f-76e629d00df2
+[2026-12-29T01:48:48.755Z] REPORT RequestId: c1f1ef20-bc23-4ff9-835f-76e629d00df2	Duration: 2001.09 ms	Billed Duration: 2356 ms	Memory Size: 256 MB	Max Memory Used: 98 MB	Init Duration: 354.64 ms	

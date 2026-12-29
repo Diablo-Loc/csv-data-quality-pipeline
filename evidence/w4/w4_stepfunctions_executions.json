@@ -1,0 +1,83 @@
+[
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-d65aa97cba48a3f6d4e48d9d",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-d65aa97cba48a3f6d4e48d9d",
+    "status": "SUCCEEDED",
+    "startDate": "2026-12-29 08:48:48.066000+07:00",
+    "stopDate": "2026-12-29 08:48:59.189000+07:00",
+    "redriveCount": 0
+  },
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-6db61f8fa5bc7ce4ab8e2e9c",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-6db61f8fa5bc7ce4ab8e2e9c",
+    "status": "SUCCEEDED",
+    "startDate": "2026-12-29 08:48:48.720000+07:00",
+    "stopDate": "2026-12-29 08:48:55.889000+07:00",
+    "redriveCount": 0
+  },
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-454bb39e67619d2d87ecda57",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-454bb39e67619d2d87ecda57",
+    "status": "SUCCEEDED",
+    "startDate": "2026-12-29 08:48:47.989000+07:00",
+    "stopDate": "2026-12-29 08:48:55.260000+07:00",
+    "redriveCount": 0
+  },
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-0d8c36ea265b5a7243077e24",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-0d8c36ea265b5a7243077e24",
+    "status": "SUCCEEDED",
+    "startDate": "2026-12-29 08:48:46.346000+07:00",
+    "stopDate": "2026-12-29 08:48:52.525000+07:00",
+    "redriveCount": 0
+  },
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-fdc71842a9bb9e6cdf14d0a0",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-fdc71842a9bb9e6cdf14d0a0",
+    "status": "SUCCEEDED",
+    "startDate": "2026-12-29 08:48:34.809000+07:00",
+    "stopDate": "2026-12-29 08:48:41.837000+07:00",
+    "redriveCount": 0
+  },
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-c727f9bfe7ad4c734f585004",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-c727f9bfe7ad4c734f585004",
+    "status": "FAILED",
+    "startDate": "2026-12-29 08:41:28.896000+07:00",
+    "stopDate": "2026-12-29 08:46:39.617000+07:00",
+    "redriveCount": 0
+  },
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-2f6d135e309b22e282ed5b77",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-2f6d135e309b22e282ed5b77",
+    "status": "SUCCEEDED",
+    "startDate": "2026-12-29 08:38:00.444000+07:00",
+    "stopDate": "2026-12-29 08:41:06.977000+07:00",
+    "redriveCount": 0
+  },
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-6d70a2f50b26c6467e5e8e86",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-6d70a2f50b26c6467e5e8e86",
+    "status": "SUCCEEDED",
+    "startDate": "2026-12-29 08:37:30.720000+07:00",
+    "stopDate": "2026-12-29 08:37:52.274000+07:00",
+    "redriveCount": 0
+  },
+  {
+    "executionArn": "arn:aws:states:us-east-1:297429540688:execution:csv-val-pipeline:csv-3c563a1c97f8c13b335a0871",
+    "stateMachineArn": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+    "name": "csv-3c563a1c97f8c13b335a0871",
+    "status": "SUCCEEDED",
+    "startDate": "2026-12-29 08:37:17.293000+07:00",
+    "stopDate": "2026-12-29 08:37:24.826000+07:00",
+    "redriveCount": 0
+  }
+]

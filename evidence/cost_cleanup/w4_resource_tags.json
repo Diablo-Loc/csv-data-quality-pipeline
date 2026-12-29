@@ -1,0 +1,616 @@
+{
+    "ResourceTagMappingList": [
+        {
+            "ResourceARN": "arn:aws:lambda:us-east-1:297429540688:function:csv-val-validator",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "ValidateFunction"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:s3:::csv-val-input-297429540688-us-east-1",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "InputBucket"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:cloudwatch:us-east-1:297429540688:alarm:csv-val-loader-errors",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "LoaderErrorsAlarm"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:s3:::csv-val-artifacts-297429540688-us-east-1",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:lambda:us-east-1:297429540688:function:csv-val-trigger",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "TriggerFunction"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:cloudwatch:us-east-1:297429540688:alarm:csv-val-validator-errors",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "ValidatorErrorsAlarm"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:cloudwatch:us-east-1:297429540688:alarm:csv-val-stepfunctions-failed",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "StepFunctionsFailedAlarm"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:dynamodb:us-east-1:297429540688:table/csv_validation_jobs",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:sns:us-east-1:297429540688:csv-val-results-alerts",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "ResultsTopic"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:logs:us-east-1:297429540688:log-group:/aws/lambda/csv-val-validator",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "ValidatorLogGroup"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:s3:::csv-val-reports-297429540688-us-east-1",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "ReportsBucket"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:ssm:us-east-1:297429540688:parameter/csv-quality-pipeline/config/max-file-size-mb",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "MaxFileSizeParam"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:cloudwatch::297429540688:dashboard/csv-quality-pipeline-dashboard",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "PipelineDashboard"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:lambda:us-east-1:297429540688:function:csv-val-loader",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "LoadFunction"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:logs:us-east-1:297429540688:log-group:/aws/lambda/csv-val-loader",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "LoaderLogGroup"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:ssm:us-east-1:297429540688:parameter/csv-quality-pipeline/config/max-html-error-rows",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "MaxHtmlErrorRowsParam"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:states:us-east-1:297429540688:stateMachine:csv-val-pipeline",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "PipelineStateMachine"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:logs:us-east-1:297429540688:log-group:/aws/lambda/csv-val-trigger",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:us-east-1:297429540688:stack/csv-quality-pipeline/1abce970-0328-11f2-a90a-0affd9002c1b"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "TriggerLogGroup"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        },
+        {
+            "ResourceARN": "arn:aws:dynamodb:us-east-1:297429540688:table/csv_valid_records",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "csv-quality-pipeline"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110107"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "dev"
+                },
+                {
+                    "Key": "Course",
+                    "Value": "CLCO332779"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+LogGroup: /aws/lambda/csv-val-validator
+ExportedAtUTC: 2026-12-29 02:09:20 UTC
+EventCount: 6
+==========================================================================================
+[2026-12-29T02:06:03.223Z] INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+[2026-12-29T02:06:06.337Z] START RequestId: 41f6cb59-2cb2-4f83-bd03-033e76c14267 Version: $LATEST
+[2026-12-29T02:06:06.363Z] [INFO]	2026-12-29T02:06:06.362Z	41f6cb59-2cb2-4f83-bd03-033e76c14267	Found credentials in environment variables.
+[2026-12-29T02:06:16.967Z] [INFO]	2026-12-29T02:06:16.967Z	41f6cb59-2cb2-4f83-bd03-033e76c14267	{"event": "validate_csv_complete", "job_id": "job-860c44c8523711e76d8b640f", "source_bucket": "csv-val-input-297429540688-us-east-1", "source_key": "uploads/bench/bench_45mb_tuned.csv", "status": "COMPLETED_WITH_ERRORS", "schema_valid": true, "total_rows": 105575, "valid_count": 89579, "invalid_count": 10688, "duplicate_count": 5308, "error_count": 15996, "reports_bucket": "csv-val-reports-297429540688-us-east-1", "report_html_key": "reports/job-860c44c8523711e76d8b640f/report.html", "errors_csv_key": "reports/job-860c44c8523711e76d8b640f/errors_full.csv", "valid_staging_key": "staging/job-860c44c8523711e76d8b640f/valid.csv.gz", "max_html_error_rows": 500, "duration_ms": 10587}
+[2026-12-29T02:06:16.976Z] END RequestId: 41f6cb59-2cb2-4f83-bd03-033e76c14267
+[2026-12-29T02:06:16.976Z] REPORT RequestId: 41f6cb59-2cb2-4f83-bd03-033e76c14267	Duration: 10637.93 ms	Billed Duration: 13747 ms	Memory Size: 1024 MB	Max Memory Used: 311 MB	Init Duration: 3108.48 ms	

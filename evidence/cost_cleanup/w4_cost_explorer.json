@@ -1,0 +1,208 @@
+{
+  "by_service": {
+    "GroupDefinitions": [
+      {
+        "Type": "DIMENSION",
+        "Key": "SERVICE"
+      }
+    ],
+    "ResultsByTime": [
+      {
+        "TimePeriod": {
+          "Start": "2026-11-29",
+          "End": "2026-12-01"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": false
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-12-01",
+          "End": "2026-12-30"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "AWS CloudFormation"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AWS Cost Explorer"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AWS Key Management Service"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AWS Lambda"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AWS Step Functions"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon DynamoDB"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Notification Service"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "Amazon Simple Storage Service"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "AmazonCloudWatch"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      }
+    ],
+    "DimensionValueAttributes": [],
+    "ResponseMetadata": {
+      "RequestId": "c65da636-5562-4347-b98c-c49700a750b5",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "date": "Tue, 29 Dec 2026 01:49:44 GMT",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "1157",
+        "connection": "keep-alive",
+        "x-amzn-requestid": "c65da636-5562-4347-b98c-c49700a750b5",
+        "cache-control": "no-cache"
+      },
+      "RetryAttempts": 0
+    }
+  },
+  "by_project_tag": {
+    "GroupDefinitions": [
+      {
+        "Type": "TAG",
+        "Key": "Project"
+      }
+    ],
+    "ResultsByTime": [
+      {
+        "TimePeriod": {
+          "Start": "2026-11-29",
+          "End": "2026-12-01"
+        },
+        "Total": {
+          "UnblendedCost": {
+            "Amount": "0",
+            "Unit": "USD"
+          }
+        },
+        "Groups": [],
+        "Estimated": false
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-12-01",
+          "End": "2026-12-30"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "Project$"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0",
+                "Unit": "USD"
+              }
+            }
+          }
+        ],
+        "Estimated": true
+      }
+    ],
+    "DimensionValueAttributes": [],
+    "ResponseMetadata": {
+      "RequestId": "0fb29a6b-7fff-40e0-810b-439d395ab5f5",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "date": "Tue, 29 Dec 2026 01:49:45 GMT",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "416",
+        "connection": "keep-alive",
+        "x-amzn-requestid": "0fb29a6b-7fff-40e0-810b-439d395ab5f5",
+        "cache-control": "no-cache"
+      },
+      "RetryAttempts": 0
+    }
+  }
+}
