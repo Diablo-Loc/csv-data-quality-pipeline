@@ -1,7 +1,7 @@
 # Pipeline for Validating the Quality of Uploaded CSV Data
 
 - **Course:** Cloud Computing (`CLCO332779`) — HCMUTE, Round 2, HK1 2026–2027
-- **Instructor:** TS.Huỳnh Xuân Phụng
+- **Instructor:** TS. Huỳnh Xuân Phụng
 - **Student:** `Nguyễn Đăk Lộc`
 - **StudentID:** `24110107`
 - **Scope:** Phase 1 (AWS Academy Learner Lab)
@@ -11,9 +11,11 @@
 Event-driven serverless data validation pipeline on AWS for user-uploaded CSV files (`≤ 50 MB`). Uploading a CSV file to Amazon S3 automatically triggers an AWS Step Functions workflow that validates schema, field values (`pandas` + `Pydantic v2`), and in-file duplicates, writes an XSS-safe HTML error report back to S3, loads valid records into Amazon DynamoDB (`csv_valid_records`) without overwriting existing items, records job summaries (`csv_validation_jobs`), and sends result or error notifications via Amazon SNS.
 
 **Main architecture flow:**  
-`S3 (Input)` → `Lambda (Trigger)` → `Step Functions` → `Lambda (Validate)` → `S3 (HTML Report + Staging)` → `Choice` → `Lambda (Load)` → `DynamoDB (csv_valid_records & csv_validation_jobs)` → `SNS (Email)`
+`S3 (Input)` → `Lambda (Trigger, 256 MB)` → `Step Functions (7 states)` → `Lambda (Validate, 1024 MB)` → `S3 (HTML Report + Errors CSV + Staging GZ)` → `Choice` → `Lambda (Load, 3008 MB / 64 workers)` → `DynamoDB (csv_valid_records & csv_validation_jobs)` → `SNS (Email)`
 
-Supporting services: `SSM Parameter Store` (Standard Tier free config), `CloudWatch` (7-day logs, 9 custom metrics, dashboard, alarms), and `CloudFormation` (reproducible IaC).
+Supporting services: `SSM Parameter Store` (Standard Tier free config), `CloudWatch` (7-day logs, 9 custom metrics, 4-widget dashboard, 3 alarms), and `CloudFormation` (24 logical resources, 0 IAM resources reusing `LabRole`).
+
+**Architecture diagrams:** [architecture_final.png](docs/architecture_final.png) ([PDF](docs/architecture_final.pdf) | [draw.io](docs/architecture_final.drawio)) — Week 1 proposal archived at [architecture_v1.png](docs/architecture_v1.png).
 
 ## End-to-End Data Flow (S3 → DynamoDB `csv_valid_records`)
 
@@ -26,7 +28,7 @@ Supporting services: `SSM Parameter Store` (Standard Tier free config), `CloudWa
 4. **Branching (`Step Functions Choice`):**
    - If `schema_valid == true` **and** `valid_count > 0` → transitions to `LoadValidData`.
    - Otherwise → transitions to `SkipLoad` (`written_count = 0`, `skipped_existing_count = 0`) and notifies via SNS without touching DynamoDB.
-5. **Conditional Load into DynamoDB (`LoadValidData` → `csv_valid_records`):** `csv-val-loader` streams `staging/<job_id>/valid.csv.gz` in 500-row windows with bounded-concurrency `ThreadPoolExecutor` and inserts each valid record into **`csv_valid_records`** (`PK: student_id`) using conditional `PutItem` (`ConditionExpression="attribute_not_exists(student_id)"`). Existing student records from prior uploads are preserved (`skipped_existing_count`), and a job summary is stored in **`csv_validation_jobs`** (`PK: job_id`).
+5. **Conditional Load into DynamoDB (`LoadValidData` → `csv_valid_records`):** `csv-val-loader` (`3008 MB`, `900s` timeout, `LOADER_MAX_WORKERS=64`) streams `staging/<job_id>/valid.csv.gz` in 500-row windows with bounded-concurrency `ThreadPoolExecutor` and inserts each valid record into **`csv_valid_records`** (`PK: student_id`) using conditional `PutItem` (`ConditionExpression="attribute_not_exists(student_id)"`). Existing student records from prior uploads are preserved (`skipped_existing_count`), and a job summary is stored in **`csv_validation_jobs`** (`PK: job_id`). Scaling `LoadValidData` from `512 MB` to `3008 MB` improved write throughput ~5.0× (`~548 PutItem/s`), completing a `45.004 MB` (`105,575`-row) CSV end-to-end in `178.9s`.
 6. **Notification & Observability (`SNS` + `CloudWatch`):** Step Functions publishes a PII-free result email (or a `Catch` failure alert) to Amazon SNS. All Lambdas emit structured JSON logs (7-day retention) and 9 custom metrics under namespace `CSVQualityPipeline`, visualized on a CloudWatch Dashboard with failure alarms routed to SNS.
 
 ## AWS Learner Lab Constraints
@@ -51,14 +53,14 @@ Supporting services: `SSM Parameter Store` (Standard Tier free config), `CloudWa
 
 ```text
 .
-├── docs/           # Architecture diagram v1 (drawio/png/pdf) and architecture_design.md
-├── evidence/       # Un-cropped AWS Console/CLI screenshots (w1..w4, cost_cleanup)
-├── infra/          # CloudFormation template (template.yaml) and Step Functions ASL (state_machine.asl.json)
+├── docs/           # Architecture diagrams (v1 & final drawio/png/pdf) and architecture_design.md
+├── evidence/       # Un-cropped AWS Console/CLI screenshots & text/JSON logs (w1..w4, cost_cleanup)
+├── infra/          # CloudFormation template (template.yaml - 24 resources, 0 IAM) and ASL (state_machine.asl.json)
 ├── sample-data/    # Sample CSV test datasets (valid, 3-row sanity, schema error, mixed XSS/formula, header-only, UTF-8 BOM)
-├── scripts/        # Packaging (package.py), IaC deploy (deploy.ps1), and teardown (cleanup.ps1)
+├── scripts/        # Packaging (package.py), IaC deploy/cleanup (.ps1), benchmark generator & live W4 test runner
 ├── src/            # Lambda source code (trigger, validator, loader)
-├── tests/          # Automated unit & infra tests (pytest)
-└── worklogs/       # Weekly worklogs (Appendix A) and AI declaration (Appendix B)
+├── tests/          # Automated unit, generator & infrastructure tests (31 pytest cases)
+└── worklogs/       # Weekly worklogs (Appendix A) and AI usage declaration (Appendix B)
 ```
 
 ## Local Testing & Packaging
@@ -67,10 +69,13 @@ Supporting services: `SSM Parameter Store` (Standard Tier free config), `CloudWa
 # 1. Install local dev/test dependencies
 pip install -r requirements.txt
 
-# 2. Run automated unit and infrastructure tests
+# 2. Run automated unit, generator, ASL, and CloudFormation tests (31 tests)
 python -m pytest -v
 
-# 3. Build POSIX-safe Lambda ZIPs and Pydantic v2 Python 3.12 Linux layer (.build/dist/)
+# 3. Generate deterministic local benchmark datasets (10 KB .. 45 MB, 52 MB oversize, 4 concurrent) in .build/benchmarks/
+python scripts/generate_test_data.py --suite
+
+# 4. Build POSIX-safe Lambda ZIPs and Pydantic v2 Python 3.12 Linux layer (.build/dist/)
 python scripts/package.py
 ```
 
